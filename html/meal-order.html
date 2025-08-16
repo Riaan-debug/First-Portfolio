@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave & Go - Meal Order System</title>
+    <link rel="stylesheet" href="../css/meal-order-main.css">
+    <link rel="stylesheet" href="../css/meal-order-ui.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+</head>
+<body class="meal-order-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <span class="logo-crave">Crave</span>
+                <span class="logo-and">&</span>
+                <span class="logo-go">Go</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="portfolio.html"><i class="fas fa-arrow-left"></i> Back to Portfolio</a></li>
+            </ul>
+            <button id="cartIcon" class="cart-icon-button">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartBadge" class="cart-badge" style="display: none;">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="meal-order-container">
+        <h1 class="main-heading"><i class="fas fa-utensils"></i> Crave & Go</h1>
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+        
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="filterInput" class="search-input" placeholder="Enter a category (Chicken, Beef, Seafood, or Vegetarian)">
+        </div>
+
+        <main class="meals-main-content">
+            <div id="mealsList" class="meals-grid">
+                <!-- Meals will be populated here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <div id="cartItemsList">
+                <!-- Cart items will be populated here by JS -->
+                <p class="empty-cart-message">Your cart is empty.</p>
+            </div>
+            <div class="cart-total">
+                <strong>Total: R<span id="cartTotalAmount">0.00</span></strong>
+            </div>
+            <button class="primary-button checkout-button" onclick="processOrder()">
+                <i class="fas fa-check"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Order Status Modal -->
+    <div id="orderStatusModal" class="modal">
+        <div class="modal-content order-status-modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-clipboard-list"></i> Order Status</h2>
+            <div id="orderStatusContent">
+                <!-- Order status will be populated here -->
+            </div>
+            <div id="incompleteOrders">
+                <!-- Incomplete orders will be listed here -->
+            </div>
+            <div class="order-actions">
+                <input type="text" id="orderNumberInput" placeholder="Enter order number...">
+                <button class="primary-button" onclick="updateOrderStatus()">
+                    <i class="fas fa-check-circle"></i> Update Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Crave & Go. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/meal-order.js"></script>
+</body>
+</html> 

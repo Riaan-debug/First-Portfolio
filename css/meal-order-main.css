@@ -1,0 +1,169 @@
+/* Meal Order System - Main Styles */
+:root {
+    --primary-color: #DA291C; 
+    --secondary-color: #b82216; 
+    --accent-color: #FFC72C;  
+    --error-color: #DA291C;
+    --success-color: #008000; 
+    --text-color: #222222; 
+    --bg-color: #ffffff;   
+    --card-bg: #f8f8f8; 
+    --white: #ffffff;
+}
+
+/* Apply border-box sizing to all elements within this page */
+.meal-order-page *,
+.meal-order-page *::before,
+.meal-order-page *::after {
+    box-sizing: border-box;
+}
+
+/* Make sure body uses the full viewport height and displays elements in a column */
+body.meal-order-page {
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    background-image: url('../images/neat_emmapharaoh_19march24_12.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Add an overlay to make content more readable */
+body.meal-order-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.85);
+    z-index: -1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Allow the main content to grow and push footer down */
+.meal-order-container {
+    flex: 1;
+    padding: 40px 0;
+    position: relative; /* Ensure it stays above the background */
+    z-index: 1;
+}
+
+.meal-order-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-color); /* Use dark text for heading */
+}
+
+.main-heading {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+    margin: 0 auto 30px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Message Styles */
+.error-message, .success-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    display: none;
+}
+
+.error-message {
+    background-color: #ffebee;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+.success-message {
+    background-color: #e8f5e9;
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+/* Dashboard Layout - Updated for grid layout of categories */
+.meals-main-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.meals-main-content h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--text-color);
+}
+
+/* Add styling for meal listings page */
+.meals-grid {
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.no-results {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-style: italic;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    margin: 1rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) { 
+    .dashboard-container {
+        /* Stack sidebar on top of main content on smaller screens */
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        border-right: none; 
+        border-bottom: 1px solid #eee; 
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* .dashboard-container { 
+        grid-template-columns: 1fr;
+    } <-- This is now handled by the 992px breakpoint */
+    
+    .container {
+        padding: 0 15px;
+    }
+}
+
+/* Footer styles */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 20px 0;
+    margin-top: auto; /* Push to bottom */
+    width: 100%;
+} 
